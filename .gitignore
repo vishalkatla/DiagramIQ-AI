@@ -1,0 +1,21 @@
+# Virtual environment
+.venv/
+venv/
+
+# Secret environment variables (NEVER upload .env to GitHub)
+.env
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+
+# User uploads and generated PDFs
+uploads/*
+!uploads/.gitkeep
+generated_notes/*
+!generated_notes/.gitkeep
+
+# OS / Editor files
+.DS_Store
+Thumbs.db

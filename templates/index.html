@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DiagramIQ AI — Upload a Diagram. Understand Every Connection.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <!-- 1. Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <img
+          src="{{ url_for('static', filename='images/logo.png') }}"
+          alt="DiagramIQ AI Logo"
+          class="brand-logo"
+        />
+        <span class="brand-text">DiagramIQ <span class="accent-text">AI</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu" type="button">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-links" id="navMenu">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#about">About</a>
+        <a href="#workspace" class="btn btn-primary btn-sm">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Upload a Diagram. Understand Every Connection.
+        </div>
+        <h1>Understand Every Diagram with <span class="gradient-text">AI</span>.</h1>
+        <p class="hero-subtitle">
+          Upload any technical diagram and get a clear, teacher-style explanation in simple English.
+          Learn what every part does, how arrows work, and prepare for your exams with PDF notes.
+        </p>
+        <div class="hero-actions">
+          <a href="#workspace" class="btn btn-primary btn-lg">Get Started</a>
+          <a href="#how-it-works" class="btn btn-ghost btn-lg">See How It Works</a>
+        </div>
+
+        <div class="hero-highlights">
+          <div class="highlight-pill">Step-by-Step Plain English</div>
+          <div class="highlight-pill">3 Study Modes (Beginner to Viva)</div>
+          <div class="highlight-pill">Follow-Up Teacher Chat &amp; PDF Notes</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3, 4, 5. Diagram Upload & Explanation Settings -->
+    <section class="workspace-section" id="workspace">
+      <div class="container">
+        <div class="section-header">
+          <h2>Analyze Your Technical Diagram</h2>
+          <p>Upload a JPG or PNG image, pick your learning mode, and get a patient step-by-step guide.</p>
+        </div>
+
+        <div class="workspace-grid">
+          <!-- Upload Card -->
+          <div class="card upload-card">
+            <div class="card-title-row">
+              <h3>1. Upload Diagram Image</h3>
+              <span class="file-hint">JPG, JPEG, PNG &bull; Max 15 MB</span>
+            </div>
+
+            <div class="drop-zone" id="dropZone">
+              <input
+                type="file"
+                id="fileInput"
+                accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                hidden
+              />
+
+              <div class="upload-placeholder" id="uploadPlaceholder">
+                <div class="upload-icon" aria-hidden="true">
+                  <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                </div>
+                <p class="drop-title">Drag &amp; drop your diagram here</p>
+                <p class="drop-sub">or browse from your computer</p>
+                <button type="button" class="btn btn-secondary" id="browseBtn">
+                  Browse Image
+                </button>
+              </div>
+
+              <div class="preview-container hidden" id="previewContainer">
+                <img id="imagePreview" alt="Uploaded diagram preview" />
+                <div class="preview-footer">
+                  <span id="fileMeta" class="file-meta"></span>
+                  <div class="preview-actions">
+                    <button type="button" class="btn btn-ghost btn-sm" id="replaceBtn">Replace</button>
+                    <button type="button" class="btn btn-danger btn-sm" id="removeBtn">Remove</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="alert alert-error hidden" id="uploadError" role="alert"></div>
+          </div>
+
+          <!-- Explanation Settings Card -->
+          <div class="card settings-card">
+            <h3>2. Choose Explanation Settings</h3>
+
+            <label class="field-label">Explanation Mode</label>
+            <div class="mode-selector">
+              <label class="mode-option">
+                <input type="radio" name="mode" value="beginner" checked />
+                <span class="mode-box">
+                  <strong>Beginner Mode</strong>
+                  <small>Very simple English, real-world examples, no heavy jargon</small>
+                </span>
+              </label>
+
+              <label class="mode-option">
+                <input type="radio" name="mode" value="engineering" />
+                <span class="mode-box">
+                  <strong>Engineering Student Mode</strong>
+                  <small>Deeper technical clarity, component roles &amp; relationships</small>
+                </span>
+              </label>
+
+              <label class="mode-option">
+                <input type="radio" name="mode" value="viva" />
+                <span class="mode-box">
+                  <strong>Viva Preparation Mode</strong>
+                  <small>Exam-ready guide, revision summary &amp; 10 viva Q&amp;As</small>
+                </span>
+              </label>
+            </div>
+
+            <div class="question-group">
+              <label for="initialQuestionInput" class="field-label">
+                Ask a Specific Question (Optional)
+              </label>
+              <textarea
+                id="initialQuestionInput"
+                rows="3"
+                placeholder="Example: What happens first in this diagram, or why is this block needed?"
+              ></textarea>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full btn-lg" id="analyzeBtn">
+              Analyze Diagram
+            </button>
+
+            <div class="loading-box hidden" id="analyzeLoading">
+              <div class="spinner"></div>
+              <div>
+                <strong>Preparing your step-by-step lesson...</strong>
+                <p>Studying the diagram carefully so every part is easy to follow.</p>
+              </div>
+            </div>
+
+            <div class="alert alert-error hidden" id="analyzeErrorBanner" role="alert">
+              <span id="analyzeErrorText"></span>
+              <button type="button" class="btn btn-secondary btn-sm" id="retryAnalyzeBtn">
+                Retry
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Teacher-Style Educational Results Dashboard -->
+    <section class="results-section hidden" id="resultsDashboard">
+      <div class="container">
+        <div class="results-top-bar">
+          <div>
+            <span class="eyebrow">Your Personal Diagram Lesson</span>
+            <h2 id="resultDiagramTitle">Diagram Explanation</h2>
+          </div>
+          <div class="results-badges">
+            <span class="type-badge" id="resultDiagramType">Diagram Category</span>
+            <span class="readability-badge" id="resultClarityBadge">Image Clarity</span>
+          </div>
+        </div>
+
+        <!-- Optional Student Question Answer -->
+        <div class="card highlight-card hidden" id="resultUserQuestionBox">
+          <h3>Answer to Your Question</h3>
+          <p class="teacher-paragraph" id="resultUserQuestionAnswer"></p>
+        </div>
+
+        <div class="lesson-stack">
+          <!-- SECTION 1: WHAT IS THIS DIAGRAM ABOUT? -->
+          <article class="card lesson-card">
+            <div class="section-tag">Section 1</div>
+            <h3>What Is This Diagram About?</h3>
+            <p class="teacher-paragraph" id="secAboutText"></p>
+          </article>
+
+          <!-- SECTION 2: UNDERSTANDING THE DIAGRAM -->
+          <article class="card lesson-card">
+            <div class="section-tag">Section 2</div>
+            <h3>Understanding the Diagram (How to Read It)</h3>
+            <p class="teacher-paragraph" id="secHowToReadText"></p>
+
+            <div class="clarity-callout" id="secClarityNotesBox">
+              <h4>Honest Notes on Image Clarity</h4>
+              <ul class="clean-list" id="uncertaintiesList"></ul>
+            </div>
+          </article>
+
+          <!-- SECTION 3: EXPLANATION OF EACH COMPONENT -->
+          <article class="card lesson-card">
+            <div class="section-tag">Section 3</div>
+            <h3>Explanation of Each Component</h3>
+            <p class="section-intro">
+              Every major part shown in the diagram is explained below in plain words.
+            </p>
+            <div class="components-stack" id="componentsList"></div>
+          </article>
+
+          <!-- SECTION 4: CONNECTIONS BETWEEN COMPONENTS -->
+          <article class="card lesson-card">
+            <div class="section-tag">Section 4</div>
+            <h3>Connections Between Components</h3>
+            <p class="section-intro">
+              Here is how the parts communicate, send information, or depend on one another.
+            </p>
+            <div class="connections-list" id="connectionsList"></div>
+          </article>
+
+          <!-- SECTION 5: HOW DOES THE COMPLETE DIAGRAM WORK? -->
+          <article class="card lesson-card">
+            <div class="section-tag">Section 5</div>
+            <h3>How Does the Complete Diagram Work?</h3>
+            <p class="section-intro">
+              Follow the process from start to finish, one step at a time.
+            </p>
+            <div class="working-steps-stack" id="workingStepsList"></div>
+          </article>
+
+          <!-- SECTION 6: REAL-WORLD EXAMPLE -->
+          <article class="card lesson-card example-card">
+            <div class="section-tag">Section 6</div>
+            <h3>Real-World Example</h3>
+            <p class="teacher-paragraph" id="secRealWorldText"></p>
+          </article>
+
+          <!-- SECTION 7: IMPORTANT TERMS AND THEIR MEANINGS -->
+          <article class="card lesson-card">
+            <div class="section-tag">Section 7</div>
+            <h3>Important Terms and Their Meanings</h3>
+            <div class="terms-grid" id="technicalTermsList"></div>
+          </article>
+
+          <!-- SECTION 8: IMPORTANT POINTS TO REMEMBER -->
+          <article class="card lesson-card">
+            <div class="section-tag">Section 8</div>
+            <h3>Important Points to Remember</h3>
+            <ul class="remember-list" id="importantPointsList"></ul>
+          </article>
+
+          <!-- VIVA QUESTIONS & REVISION SUMMARY -->
+          <article class="card lesson-card" id="vivaCard">
+            <div class="section-tag">Exam &amp; Viva Prep</div>
+            <h3>Viva Questions &amp; Revision Answers</h3>
+            <div class="revision-callout hidden" id="revisionSummaryBox">
+              <h4>Quick Revision Summary</h4>
+              <p class="teacher-paragraph" id="revisionSummaryText"></p>
+            </div>
+            <div class="viva-list" id="vivaQuestionsList"></div>
+          </article>
+
+          <!-- SECTION 9: CONCLUSION -->
+          <article class="card lesson-card conclusion-card">
+            <div class="section-tag">Section 9</div>
+            <h3>Conclusion</h3>
+            <p class="teacher-paragraph" id="secConclusionText"></p>
+          </article>
+        </div>
+
+        <!-- 7. Ask DiagramIQ Interactive Chat & 8. Study Notes Section -->
+        <div class="interactive-bottom-grid">
+          <!-- Ask DiagramIQ -->
+          <section class="card chat-card" id="askSection">
+            <div class="card-title-row">
+              <h3>Ask DiagramIQ — Follow-Up Teacher Chat</h3>
+              <span class="file-hint">Remembers your diagram</span>
+            </div>
+
+            <div class="quick-prompts">
+              <button type="button" class="quick-prompt-btn" data-question="Explain this diagram again in simpler words.">
+                Explain simply again
+              </button>
+              <button type="button" class="quick-prompt-btn" data-question="What happens in the first step?">
+                What happens first?
+              </button>
+              <button type="button" class="quick-prompt-btn" data-question="Explain the arrows in this diagram simply.">
+                Explain the arrows
+              </button>
+              <button type="button" class="quick-prompt-btn" data-question="Give me another real-world example for this diagram.">
+                Real-world example
+              </button>
+              <button type="button" class="quick-prompt-btn" data-question="Explain this topic for my examination.">
+                Explain for exam
+              </button>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+              <div class="chat-msg ai-msg">
+                <div class="msg-author">DiagramIQ Teacher</div>
+                <div class="msg-body">
+                  Ask me anything about this diagram! For example, you can ask me to explain a specific part again in simpler words.
+                </div>
+              </div>
+            </div>
+
+            <div class="loading-inline hidden" id="chatLoading">
+              <div class="spinner spinner-sm"></div>
+              <span>Writing a clear explanation...</span>
+            </div>
+
+            <div class="alert alert-error hidden" id="chatError" role="alert"></div>
+
+            <form class="chat-input-row" id="chatForm">
+              <input
+                type="text"
+                id="chatInput"
+                placeholder="Ask a follow-up question in simple words..."
+                autocomplete="off"
+              />
+              <button type="submit" class="btn btn-primary" id="askBtn">Ask</button>
+            </form>
+          </section>
+
+          <!-- Study Notes Generator -->
+          <section class="card notes-card" id="notesSection">
+            <div class="card-title-row">
+              <h3>Smart Study Notes &amp; PDF</h3>
+              <span class="file-hint">Exam revision ready</span>
+            </div>
+            <p class="muted-text">
+              Preview all 9 sections in one clean study guide or download a formatted PDF to revise offline.
+            </p>
+
+            <div class="notes-actions">
+              <button type="button" class="btn btn-secondary" id="generateNotesBtn">
+                Generate Study Notes
+              </button>
+              <button type="button" class="btn btn-primary" id="downloadPdfBtn">
+                Download PDF
+              </button>
+            </div>
+
+            <div class="alert alert-error hidden" id="notesError" role="alert"></div>
+            <div class="notes-status hidden" id="notesStatus"></div>
+
+            <div class="notes-preview hidden" id="notesPreviewBox"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="info-section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <h2>Built Like a Personal Engineering Teacher</h2>
+          <p>Clear sentences, real-world examples, and zero confusing jargon.</p>
+        </div>
+        <div class="info-grid">
+          <div class="card info-card">
+            <h4>Plain English Teaching</h4>
+            <p>Explains why each component exists and how parts work together—never raw data dumps.</p>
+          </div>
+          <div class="card info-card">
+            <h4>Arrow &amp; Connection Guide</h4>
+            <p>Walks through every visible connection step by step so nothing feels mysterious.</p>
+          </div>
+          <div class="card info-card">
+            <h4>Three Learning Modes</h4>
+            <p>Switch between Beginner Mode, Engineering Student Mode, and Viva Preparation Mode.</p>
+          </div>
+          <div class="card info-card">
+            <h4>Honest Image Clarity</h4>
+            <p>Tells you honestly if labels are blurry instead of guessing or making up facts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="info-section alt-bg" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <h2>How DiagramIQ AI Works</h2>
+          <p>From a confusing diagram to full understanding in three easy steps.</p>
+        </div>
+        <div class="how-grid">
+          <div class="card step-card">
+            <span class="step-num">01</span>
+            <h4>Upload Your Diagram</h4>
+            <p>Drag and drop a JPG or PNG diagram up to 15 MB.</p>
+          </div>
+          <div class="card step-card">
+            <span class="step-num">02</span>
+            <h4>Gemma Studies Every Detail</h4>
+            <p>Google DeepMind's Gemma reads labels, arrows, and system flow.</p>
+          </div>
+          <div class="card step-card">
+            <span class="step-num">03</span>
+            <h4>Read, Ask &amp; Save Notes</h4>
+            <p>Read the 9-part lesson, ask follow-up questions, and export PDF notes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Footer / About -->
+  <footer class="footer" id="about">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand footer-brand">
+          <img
+            src="{{ url_for('static', filename='images/logo.png') }}"
+            alt="DiagramIQ AI Logo"
+            class="brand-logo"
+          />
+          <span class="brand-text">DiagramIQ <span class="accent-text">AI</span></span>
+        </div>
+        <p class="footer-desc">
+          An AI-powered technical diagram learning platform built by BTech students to explain
+          engineering diagrams clearly to beginners.
+        </p>
+      </div>
+
+      <div>
+        <h5>Core Features</h5>
+        <ul>
+          <li>9-Part Teacher Lesson</li>
+          <li>Component &amp; Arrow Guide</li>
+          <li>Ask DiagramIQ Chat</li>
+          <li>PDF Study Notes</li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>Technology Stack</h5>
+        <ul>
+          <li>HTML5, CSS3 &amp; JavaScript</li>
+          <li>Python &amp; Flask Backend</li>
+          <li>Google DeepMind Gemma</li>
+          <li>Pillow &amp; ReportLab</li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>Project Purpose</h5>
+        <p class="footer-desc">
+          Built for hackathon innovation—making every technical diagram approachable without confusion.
+        </p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 DiagramIQ AI &mdash; Built by a 3-Member BTech Hackathon Team.</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
